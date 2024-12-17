@@ -9,14 +9,14 @@ Based on personal tests and benchmarks, the `v1` configuration makes Dataclass W
 The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization only** at this point).
 
 > [!TIP]
-> Not all features are fully supported just yet -- see [Support Matrix](#support-matrix) for completed work so far.
+> Not all features are fully supported just yet -- see [Progress Overview](#progress-overview) for completed work so far.
 
 # Table of Contents
 
 - [Load (De-serialization)](#load-de-serialization)
   - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
   - [Key Case Transformation in `v1`](#key-case-transformation-in-v1)
-- [Support Matrix](#support-matrix)
+- [Progress Overview](#progress-overview)
 
 # Load (De-serialization)
 
@@ -264,7 +264,7 @@ This behavior is expected because, with the current `v1` implementation, there i
 
 A test case replicating the example above will be created and marked as a `TODO` item for future resolution. This serves as a reminder to address the limitation in a future release.
 
-# Support Matrix
+# Progress Overview
 
 Here’s a summary of what has been completed and what’s still in progress:
 
