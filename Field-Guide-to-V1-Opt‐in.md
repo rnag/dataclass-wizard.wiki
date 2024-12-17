@@ -11,7 +11,7 @@ The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization
 > [!TIP]
 > Not all features are fully supported just yet -- see [Support Matrix](#support-matrix) for completed work so far.
 
-## Table of Contents
+# Table of Contents
 
 - [Load (De-serialization)](#load-de-serialization)
   - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
