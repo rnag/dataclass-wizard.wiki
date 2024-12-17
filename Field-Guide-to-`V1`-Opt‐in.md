@@ -1,0 +1,283 @@
+Welcome to the dataclass-wizard wiki!
+*This discussion/wiki aims to create awareness about early opt-in for `v1`, which brings many new features -- such as complete `Union` or `|` type support -- and performance improvements in the de/serialization process.*
+
+---
+
+The upcoming major release, `v1`, will deliver significantly improved performance in both serialization and deserialization.
+
+Based on personal tests and benchmarks, the `v1` configuration makes Dataclass Wizard approximately **2x faster** than `pydantic`! It also positions Dataclass Wizard alongside other high-performance serialization libraries in Python.
+
+The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization only** at this point).
+
+> [!TIP]
+> Not all features are fully supported just yet -- see [Support Matrix](#support-matrix) for completed work so far.
+
+## Table of Contents
+
+- [Load (De-serialization)](#load-deserialization)
+
+
+# Load (De-serialization)
+
+To opt-in to experimental `v1` features, users can pass `v1 = True` in the `Meta` setting:
+
+```python3
+from dataclasses import dataclass
+from dataclass_wizard import JSONPyWizard
+from dataclass_wizard.v1 import Alias
+
+@dataclass
+class MyClass(JSONPyWizard):
+    class _(JSONPyWizard.Meta):
+        v1 = True
+
+    my_str: str
+    version_info: float = Alias('v_info')
+
+# Alternatively, for simple dataclasses that don't subclass `JSONWizard`:
+# LoadMeta(v1=True).bind_to(A)
+
+c = MyClass.from_dict({'my_str': 'test', 'v_info': '1.0'})
+assert c.version_info == 1.0
+assert c.to_dict() == {'my_str': 'test', 'v_info': 1.0}
+```
+
+Alternatively, without inheritance (e.g. for simple dataclasses that don't subclass `JSONWizard`):
+
+```py
+LoadMeta(v1=True).bind_to(MyClass)
+```
+
+For convenience and discoverability, all new `Meta` settings related to `v1` opt-in will be prefixed with `v1_`:
+
+```py
+v1_unsafe_parse_dataclass_in_union = False
+```
+
+## Enhanced `Union` or `|` Type Parsing
+
+Another benefit is augmented `Union` parsing, which now works as expected (related: #67, #163).
+
+Working (Planned) example:
+
+```python3
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Literal
+
+from dataclass_wizard import JSONWizard
+
+
+# set `debug=True` to see generated `from_dict` definition
+@dataclass
+class MyClass(JSONWizard, debug=False):
+
+    class _(JSONWizard.Meta):
+        # Enable opt-in to the "experimental" major release `v1` feature.
+        # This feature offers optimized performance for de/serialization.
+        # Defaults to False.
+        v1 = True
+        # Unsafe: Enables parsing of dataclasses in unions without requiring
+        # the presence of a `tag_key`, i.e., a dictionary key identifying the
+        # tag field in the input. Defaults to False.
+        v1_unsafe_parse_dataclass_in_union = True
+
+    literal_or_float: Literal['Auto'] | float
+    # Unions with primitives and dataclasses
+    entry: int | MoreDetails
+
+
+@dataclass
+class MoreDetails:
+    arg: str
+
+
+# OK!
+c = MyClass.from_dict({"literal_or_float": 1.23, "entry": 123})
+print(repr(c))  #> MyClass(literal_or_float=1.23, entry=123)
+
+# OK!
+#   Notes: `entry` specified as `str` -> deserialized as `int`
+c = MyClass.from_dict({"literal_or_float": "1.23", "entry": "123"})
+print(repr(c))  #> MyClass(literal_or_float=1.23, entry=123)
+
+# OK!
+c = MyClass.from_dict({"literal_or_float": "Auto", "entry": {"arg": "test"}})
+print(repr(c))  #> MyClass(literal_or_float='Auto', entry=MoreDetails(arg='test'))
+```
+
+## Key Case Transformation in Dataclass Wizard (`v1` Release)
+
+### Overview  
+This section provides details about key casing and its transformation in the upcoming `v1` major release. Additionally, it highlights the `v1` opt-in functionality available in the next minor release of `v0` (TBD).
+
+### Default Behavior  
+
+When loading JSON, the **default** behavior is a 1:1 mapping between JSON keys and dataclass fields. For instance:  
+- A field named `my_str` in a dataclass maps directly to a JSON key `my_str`.
+
+### Key Casing Options  
+
+`V1LetterCase` introduces several key casing transformation options. Shorthand notations (single letters) are available for convenience.  
+
+#### Valid Values  
+- **`C` | `CAMEL`**: Converts strings to camel case.  
+  Example: `my_field_name` → `myFieldName`  
+
+- **`P` | `PASCAL`**: Converts strings to Pascal case (upper camel case).  
+  Example: `my_field_name` → `MyFieldName`  
+
+- **`K` | `KEBAB`**: Converts strings to kebab/lisp case.  
+  Example: `myFieldName` → `my-field-name`  
+
+- **`S` | `SNAKE`**: Converts strings to snake case.  
+  Example: `myFieldName` → `my_field_name`  
+
+- **`A` | `AUTO`**: Automatically maps JSON keys to dataclass fields by trying all valid transformations at runtime. Results are cached for subsequent lookups.  
+  Example: `My-Field-Name` → `my_field_name`  
+
+---
+
+### Overriding the Default Behavior  
+
+You can override the default behavior using one of the following methods:  
+
+#### Option 1: Passing `key_case` When Subclassing  
+
+```python
+@dataclass
+class Test(JSONWizard, key_case='C'):
+    my_str: str
+    my_bool_test: bool
+    my_float: float = 1.23
+
+d = {'myStr': 'test', 'myBoolTest': True}
+
+print(repr(Test.from_dict(d)))
+# Output: Test(my_str='test', my_bool_test=True, my_float=1.23)
+```
+
+#### Option 2: Using `Meta` Settings  
+
+```python
+@dataclass
+class Test(JSONWizard):
+
+    class _(JSONWizard.Meta):
+        v1 = True
+        v1_key_case = 'CAMEL'
+
+    my_str: str
+    my_bool_test: bool
+    my_float: float = 1.23
+
+d = {'myStr': 'test', 'myBoolTest': True, 'MyFloat': 42}
+
+print(repr(Test.from_dict(d)))
+# Output: Test(my_str='test', my_bool_test=True, my_float=1.23)
+```
+
+---
+
+### `AUTO` Key Casing Transform  
+
+The `AUTO` key casing mode (`A`) enables automatic detection of valid JSON key casing formats. It sequentially tries:  
+1. Exact match with the dataclass field.  
+2. `camelCase`.  
+3. `PascalCase`.  
+4. `kebab-case`.  
+5. `Upper-Kebab`.  
+6. `Upper_Snake`.  
+7. `snake_case`.  
+
+The transformation result is cached for optimized future lookups.  
+
+#### Example  
+
+```python
+@dataclass
+class Test(JSONWizard, key_case='AUTO'):
+    my_str: str
+    my_bool_test: bool
+    my_int: int
+    my_float: float = 1.23
+
+d = {'My-Str': 'test', 'myBoolTest': True, 'MyInt': 123, 'my_float': 42}
+
+print(repr(Test.from_dict(d)))
+# Output: Test(my_str='test', my_bool_test=True, my_int=123, my_float=42.0)
+```
+
+#### Shortcomings
+
+There is one known limitation with the `AUTO` key casing transform and aliases in general. In `v1`, the library iterates over the dataclass fields instead of the input JSON object `o`. This design can lead to issues when *multiple* JSON keys map to a single dataclass field, as illustrated in the following example:
+
+```python
+from dataclasses import dataclass
+from dataclass_wizard import JSONWizard, fromdict
+from dataclass_wizard.bases_meta import LoadMeta
+
+@dataclass
+class Container:
+    id: int
+    my_elements: list['MyElement']
+
+@dataclass
+class MyElement:
+    order_index: int
+    status_code: 'int | str'
+
+d = {
+    'id': '123',
+    'myElements': [
+        {'orderIndex': 111, 'statusCode': '200'},
+        {'order_index': '222', 'status_code': 404}
+    ]
+}
+
+LoadMeta(v1=True, v1_key_case='AUTO').bind_to(Container)
+
+# Failure!
+c = fromdict(Container, d)
+```
+
+Running the above code results in the following error:
+
+```
+dataclass_wizard.errors.MissingFields: `MyElement.__init__()` is missing required fields.
+  - Provided: []
+  - Missing: ['order_index', 'status_code']
+  - Expected Keys: ['orderIndex', 'statusCode']
+  - Input JSON: {"order_index": "222", "status_code": 404}
+  - Key Transform: AUTO
+Resolution: Ensure that all required fields are provided in the input. For more details, see:
+  https://github.com/rnag/dataclass-wizard/discussions/167
+```
+
+This behavior is expected because, with the current `v1` implementation, there is no mechanism to map multiple JSON keys to a single dataclass field. As a result, the first key encountered becomes the "alias" for that field.
+
+---
+
+#### Next Steps
+
+A test case replicating the example above will be created and marked as a `TODO` item for future resolution. This serves as a reminder to address the limitation in a future release.
+
+# Support Matrix
+
+Here’s a summary of what has been completed and what’s still in progress:
+
+- [x] Optimized deserialization (load) process
+  - [x] Support for most Python types
+  - [x] Full support for most `Meta` settings
+  - [x] Introduction of new `v1_*` `Meta` settings
+  - [x] Custom key casing transformations during deserialization (based on keys in the input JSON object)
+  - [ ] Support `kw_only` init fields (`dataclasses` and Python 3.10+)
+  - [ ] Recursive dataclass support
+  - [ ] Patterned Date and Time
+  - [x] Add tests for coverage
+- [ ] Optimized serialization (dump) process
+  - [ ] Support for most Python types
+  - [ ] Full support for most `Meta` settings
+  - [ ] Custom key casing transformations during serialization (based on keys in the dataclass)
+  - [ ] Add tests for coverage
