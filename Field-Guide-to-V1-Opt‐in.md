@@ -15,7 +15,8 @@ The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization
 
 - [Load (De-serialization)](#load-de-serialization)
   - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
-  - [Key Case Transformation in `v1`](#key-case-transformations-in-v1)
+  - [Key Case Transformation in `v1`](#key-case-transformation-in-v1)
+- [Support Matrix](#support-matrix)
 
 # Load (De-serialization)
 
