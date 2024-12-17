@@ -1,4 +1,3 @@
-Welcome to the dataclass-wizard wiki!
 *This discussion/wiki aims to create awareness about early opt-in for `v1`, which brings many new features -- such as complete `Union` or `|` type support -- and performance improvements in the de/serialization process.*
 
 ---
@@ -14,7 +13,7 @@ The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization
 
 ## Table of Contents
 
-- [Load (De-serialization)](#load-deserialization)
+- [Load (De-serialization)](#load-de-serialization)
 
 
 # Load (De-serialization)
