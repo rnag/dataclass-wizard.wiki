@@ -14,7 +14,8 @@ The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization
 ## Table of Contents
 
 - [Load (De-serialization)](#load-de-serialization)
-
+  - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
+  - [Key Case Transformation in `v1`](#key-case-transformations-in-v1)
 
 # Load (De-serialization)
 
@@ -106,7 +107,7 @@ c = MyClass.from_dict({"literal_or_float": "Auto", "entry": {"arg": "test"}})
 print(repr(c))  #> MyClass(literal_or_float='Auto', entry=MoreDetails(arg='test'))
 ```
 
-## Key Case Transformation in Dataclass Wizard (`v1` Release)
+## Key Case Transformation in `v1`
 
 ### Overview  
 This section provides details about key casing and its transformation in the upcoming `v1` major release. Additionally, it highlights the `v1` opt-in functionality available in the next minor release of `v0` (TBD).
