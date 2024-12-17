@@ -1,4 +1,4 @@
 Welcome to the dataclass-wizard wiki!
 
 ### Useful Links
-- [Field Guide to V1](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt%E2%80%90in)
+- [Field Guide to V1 Opt-in](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt%E2%80%90in)
