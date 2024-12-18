@@ -28,19 +28,19 @@ from dataclass_wizard import JSONPyWizard
 from dataclass_wizard.v1 import Alias
 
 @dataclass
-class MyClass(JSONPyWizard):
+class A(JSONPyWizard):
     class _(JSONPyWizard.Meta):
         v1 = True
 
     my_str: str
-    version_info: float = Alias('v_info')
+    version_info: float = Alias(load='v-info')
 
-# Alternatively, for simple dataclasses that don't subclass `JSONWizard`:
+# Alternatively, for simple dataclasses that don't subclass `JSONPyWizard`:
 # LoadMeta(v1=True).bind_to(A)
 
-c = MyClass.from_dict({'my_str': 'test', 'v_info': '1.0'})
-assert c.version_info == 1.0
-assert c.to_dict() == {'my_str': 'test', 'v_info': 1.0}
+a = A.from_dict({'my_str': 'test', 'v-info': '1.0'})
+assert a.version_info == 1.0
+assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 ```
 
 Alternatively, without inheritance (e.g. for simple dataclasses that don't subclass `JSONWizard`):
