@@ -59,7 +59,7 @@ The upcoming major release, `v1`, will deliver significantly improved performanc
 
 Based on personal tests and benchmarks, the `v1` configuration makes Dataclass Wizard approximately **2x faster** than `pydantic`! It also positions Dataclass Wizard alongside other high-performance serialization libraries in Python.
 
-The upcoming minor release will offer `v1` opt-in (optimizing **de-serialization only** at this point).
+The minor release [`v0.33.0`] offers `v1` opt-in (optimizing **de-serialization only** at this point).
 
 > [!TIP]
 > Not all features are fully supported just yet -- see [Progress Overview](#progress-overview) for completed work so far.
@@ -157,7 +157,7 @@ print(repr(c))  #> MyClass(literal_or_float='Auto', entry=MoreDetails(arg='test'
 ## Key Case Transformation in `v1`
 
 ### Overview  
-This section provides details about key casing and its transformation in the upcoming `v1` major release. Additionally, it highlights the `v1` opt-in functionality available in the next minor release of `v0` (TBD).
+This section provides details about key casing and its transformation in the upcoming `v1` major release. Additionally, it highlights the `v1` opt-in functionality available in [`v0.33.0`].
 
 ### Default Behavior  
 
@@ -328,3 +328,6 @@ Here’s a summary of what has been completed and what’s still in progress:
   - [ ] Full support for most `Meta` settings
   - [ ] Custom key casing transformations during serialization (based on keys in the dataclass)
   - [ ] Add tests for coverage
+
+
+[`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
