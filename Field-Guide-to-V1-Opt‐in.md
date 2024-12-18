@@ -9,11 +9,11 @@
   - [Key Case Transformation in `v1`](#key-case-transformation-in-v1)
 - [Progress Overview](#progress-overview)
 
-## What's New in `V1`?  
+# What's New in `V1`?  
 
 The upcoming major release, **V1**, is a complete, ground-up rewrite of the Dataclass Wizard's core logic. This release addresses critical inefficiencies and simplifies the library’s usage, all while making the documentation easier to follow and understand. The overarching goal of `V1` is to optimize how the library processes data, enhance performance, and provide a more intuitive and "magical" experience for users.  
 
-### Current Issues in Dataclass Wizard  
+## Current Issues in Dataclass Wizard  
 
 There are several inefficiencies and flaws in how the current version of Dataclass Wizard works, particularly in deserialization:  
 
@@ -25,7 +25,7 @@ There are several inefficiencies and flaws in how the current version of Datacla
 2. **Serialization**  
    While the serialization process in the current version works, there are areas for improvement. Updates for this will be revealed as development progresses.  
 
-### Improvements in `V1`  
+## Improvements in `V1`  
 
 The `V1` rewrite introduces numerous optimizations and architectural changes to address these issues:  
 
@@ -43,11 +43,11 @@ The `V1` rewrite introduces numerous optimizations and architectural changes to 
 4. **Memory and Execution Efficiency**  
    By leveraging precomputed field mappings and type-specific parsers, `V1` reduces runtime overhead and speeds up deserialization end to end. This makes the library faster, more lightweight, and scalable for larger datasets.  
 
-### Long-Term Goals  
+## Long-Term Goals  
 
 While `V1` currently focuses on improving deserialization, work is underway to bring similar optimizations to the serialization process. The goal is to maintain the same level of simplicity and intuitiveness for users while optimizing performance.  
 
-### Why `V1` Is a Game-Changer  
+## Why `V1` Is a Game-Changer  
 
 The existing version of Dataclass Wizard has several inefficiencies that make usage less optimal and can lead to slower execution times. With `V1`, these issues are resolved, and the library is reimagined for better performance, usability, and clarity. The new release simplifies the de/serialization process while preserving the flexibility and ease of use that Dataclass Wizard is known for.  
 
