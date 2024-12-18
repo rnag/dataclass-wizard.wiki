@@ -38,7 +38,7 @@ The `V1` rewrite introduces numerous optimizations and architectural changes to 
    The new version dynamically generates parsing functions for each field based on its type annotations. This eliminates the need for multiple `@dataclass`-decorated classes to extend generic parser classes. The result is cleaner, leaner, and faster code.  
 
 3. **Positional Argument Support**  
-   With `V1`, the library shifts gear to pass positional arguments to a dataclass’s `__init__` method during instantiation (when possible). This approach significantly speeds up class creation and improves the overall performance of the `from_dict` function.  
+   With `V1`, the Dataclass Wizard shifts gear to pass positional arguments (when possible) to a dataclass’s `__init__` method during instantiation. This approach significantly speeds up class creation and improves the overall performance of the `from_dict` function.  
 
 4. **Memory and Execution Efficiency**  
    By leveraging precomputed field mappings and type-specific parsers, `V1` reduces runtime overhead and speeds up deserialization end to end. This makes the library faster, more lightweight, and scalable for larger datasets.  
