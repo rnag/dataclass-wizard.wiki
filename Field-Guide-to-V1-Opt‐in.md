@@ -20,7 +20,7 @@ There are several inefficiencies and flaws in how the current version of Datacla
 1. **Deserialization Process**  
    Currently, deserialization iterates over the keys of the JSON object (`o`) rather than the fields of the target dataclass. This approach is flawed because:  
    - **Key Count Mismatch**: The number of keys in a JSON object is often greater than or equal to the number of fields defined in the dataclass. Iterating over the dataclass fields would be inherently more efficient since the expected keys are predefined.  
-   - **Missed Optimizations**: By knowing the dataclass fields upfront, several optimizations can be implemented during class generation.  
+   - **Missed Optimizations**: By knowing the dataclass fields upfront, several optimizations can be implemented during class instantiation.  
 
 2. **Serialization**  
    While the serialization process in the current version works, there are areas for improvement. Updates for this will be revealed as development progresses.  
