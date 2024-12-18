@@ -166,7 +166,7 @@ When loading JSON, the **default** behavior is a 1:1 mapping between JSON keys a
 
 ### Key Casing Options  
 
-`V1LetterCase` introduces several key casing transformation options. Shorthand notations (single letters) are available for convenience.  
+[`KeyCase`](https://dataclass-wizard.readthedocs.io/en/latest/dataclass_wizard.v1.html#dataclass_wizard.v1.enums.KeyCase) introduces several key casing transformation options. Shorthand notations (single letters) are available for convenience.  
 
 #### Valid Values  
 - **`C` | `CAMEL`**: Converts strings to camel case.  
