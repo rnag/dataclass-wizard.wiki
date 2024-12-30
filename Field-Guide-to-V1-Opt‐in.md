@@ -320,7 +320,7 @@ Here’s a summary of what has been completed and what’s still in progress:
   - [x] Introduction of new `v1_*` `Meta` settings
   - [x] Custom key casing transformations during deserialization (based on keys in the input JSON object)
   - [ ] Support `kw_only` init fields (`dataclasses` and Python 3.10+)
-  - [ ] Recursive dataclass support
+  - [x] Recursive type (and cyclic dataclass) support
   - [ ] Patterned Date and Time
   - [x] Add tests for coverage
 - [ ] Optimized serialization (dump) process
