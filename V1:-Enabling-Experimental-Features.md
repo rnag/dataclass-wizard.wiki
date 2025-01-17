@@ -66,6 +66,6 @@ v1_unsafe_parse_dataclass_in_union = False
 - **Experimental Nature**: The `v1` features are experimental and may change in future releases. Exercise caution when using these features in production environments.
 - **Backward Compatibility**: Enabling `v1` ensures existing functionality remains unaffected while you try out the new features.
 
-For more details, refer to the [Dataclass Wizard Documentation](https://github.com/rnag/dataclass-wizard).
+For more details, refer to the [Dataclass Wizard Documentation](https://dataclass-wizard.readthedocs.io/en/latest/).
 
 [`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
