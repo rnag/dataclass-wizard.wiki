@@ -30,7 +30,9 @@ assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 For simple dataclasses that do not subclass `JSONPyWizard`, you can use the `LoadMeta`, `asdict`, and `fromdict` utilities:
 
 ```python3
-from dataclass_wizard import Alias, LoadMeta, asdict, fromdict
+from dataclasses import dataclass
+from dataclass_wizard import LoadMeta, asdict, fromdict
+from dataclass_wizard.v1 import Alias
 
 @dataclass
 class A:
