@@ -1,0 +1,7 @@
+- [What's New In `V1`?](#whats-new-in-v1)
+  - [Performance Improvements](#performance-improvements)
+- [Load (De-serialization)](#load-de-serialization)
+  - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
+  - [Key Case Transformation in `v1`](#key-case-transformation-in-v1)
+  - [Recursive Types and Dataclasses with Cyclic References](#recursive-types-and-dataclasses-with-cyclic-references)
+- [Progress Overview](#progress-overview)
