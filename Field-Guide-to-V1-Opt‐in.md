@@ -365,24 +365,4 @@ assert x == A(
 > [!NOTE]
 > Nested `dataclasses` are particularly useful for representing hierarchical structures, such as trees or graphs, in a readable and maintainable way.
 
-# Progress Overview
-
-Here’s a summary of what has been completed and what’s still in progress:
-
-- [x] Optimized deserialization (load) process
-  - [x] Support for most Python types
-  - [x] Full support for most `Meta` settings
-  - [x] Introduction of new `v1_*` `Meta` settings
-  - [x] Custom key casing transformations during deserialization (based on keys in the input JSON object)
-  - [ ] Support `kw_only` init fields (`dataclasses` and Python 3.10+)
-  - [x] Recursive type (and cyclic dataclass) support
-  - [ ] Patterned Date and Time
-  - [x] Add tests for coverage
-- [ ] Optimized serialization (dump) process
-  - [ ] Support for most Python types
-  - [ ] Full support for most `Meta` settings
-  - [ ] Custom key casing transformations during serialization (based on keys in the dataclass)
-  - [ ] Add tests for coverage
-
-
 [`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
