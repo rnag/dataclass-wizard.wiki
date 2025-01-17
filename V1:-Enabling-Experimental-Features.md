@@ -63,8 +63,9 @@ v1_unsafe_parse_dataclass_in_union = False
 
 ## Important Notes on Experimental Features
 
-- **Experimental Nature**: The `v1` features are experimental and may change in future releases. Exercise caution when using these features in production environments.
-- **Backward Compatibility**: Enabling `v1` ensures existing functionality remains unaffected while you try out the new features.
+> [!WARNING]  
+> **Experimental Nature**: The `v1` features are experimental and may change in future releases. Exercise caution when using these features in production environments.  
+> **Backward Compatibility**: Enabling `v1` introduces new features and optimizations that may come with breaking changes. However, the core functionality should remain the same.
 
 For more details, refer to the [Dataclass Wizard Documentation](https://dataclass-wizard.readthedocs.io/en/latest/).
 
