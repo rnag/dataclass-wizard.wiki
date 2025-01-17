@@ -18,9 +18,6 @@ class A(JSONPyWizard):
     my_str: str
     version_info: float = Alias(load='v-info')
 
-# Alternatively, for simple dataclasses that don't subclass `JSONPyWizard`:
-# LoadMeta(v1=True).bind_to(A)
-
 a = A.from_dict({'my_str': 'test', 'v-info': '1.0'})
 assert a.version_info == 1.0
 assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
@@ -38,7 +35,7 @@ class A:
     my_str: str
     version_info: float = Alias(load='v-info')
 
-LoadMeta(v1=True).bind_to(MyClass)
+LoadMeta(v1=True).bind_to(A)
 
 a = fromdict(A, {'my_str': 'test', 'v-info': '1.0'})
 assert a.version_info == 1.0
