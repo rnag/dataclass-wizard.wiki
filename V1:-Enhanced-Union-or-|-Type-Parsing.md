@@ -1,4 +1,4 @@
-Another benefit is augmented `Union` or `|` Type parsing, which now works as expected (related: #67, #163).
+Another benefit is augmented `Union` or `|` Type parsing, which now works as expected (related: [#67](https://github.com/rnag/dataclass-wizard/issues/67), [#163](https://github.com/rnag/dataclass-wizard/issues/163)).
 
 Working (Planned) example:
 
