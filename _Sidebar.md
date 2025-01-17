@@ -1,5 +1,6 @@
   * [Home](https://github.com/rnag/dataclass-wizard/wiki/Home)
   * [Installation](https://github.com/rnag/dataclass-wizard/wiki/Installation)
+  * [Step Into the Future: Enabling `v1` Experimental Features](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt%E2%80%90in#step-into-the-future-enabling-v1-experimental-features)
   * [Field Guide to V1 Opt‐in](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt‐in)
     * [What's New In `V1`?](https://github.com/rnag/dataclass-wizard/wiki/V1:-What's-New%3F)
     * [Load (De-serialization)](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt‐in#load-de-serialization)
