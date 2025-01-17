@@ -17,7 +17,7 @@ Recursive types allow handling complex nested data structures, such as deeply ne
 
 First, define the Type Alias `JSON`.
 
-> **Python 3.9**
+#### Python 3.9
 
 For Python 3.9, use this `Union` approach:
 
@@ -26,7 +26,7 @@ from typing_extensions import TypeAlias
 JSON: TypeAlias = 'str | int | float | bool | dict[str, JSON] | list[JSON] | None'
 ```
 
-> **Python 3.10 and 3.11**
+#### Python 3.10 and 3.11
 
 For Python 3.10 and above, use this simpler approach:
 
@@ -34,7 +34,7 @@ For Python 3.10 and above, use this simpler approach:
 JSON = str | int | float | bool | dict[str, 'JSON'] | list['JSON'] | None
 ```
 
-> **Python 3.12+**
+#### Python 3.12+
 
 For Python 3.12+, you can use the `type` statement:
 
@@ -42,7 +42,7 @@ For Python 3.12+, you can use the `type` statement:
 type JSON = str | int | float | bool | dict[str, JSON] | list[JSON] | None
 ```
 
-Usage:
+#### Usage
 
 ```python3
 from dataclasses import dataclass
