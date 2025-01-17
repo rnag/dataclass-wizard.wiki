@@ -7,7 +7,7 @@
   - [Enhanced `Union` or `|` Type Parsing](#enhanced-union-or--type-parsing)
   - [Key Case Transformation in `v1`](#key-case-transformation-in-v1)
   - [Recursive Types and Dataclasses with Cyclic References](#recursive-types-and-dataclasses-with-cyclic-references)
-- [Progress Overview](#progress-overview)
+- [Progress Overview](https://github.com/rnag/dataclass-wizard/wiki/V1:-Progress-Overview)
 
 # Load (De-serialization)
 
