@@ -9,11 +9,11 @@ This makes working with recursive dataclasses even easier and more streamlined. 
 - [Nested dataclasses](https://docs.python.org/3/library/dataclasses.html)
 - [Type aliases](https://docs.python.org/3/library/typing.html#type-aliases) (introduced in Python 3.12+)
 
-### Example Usage
+## Example Usage
 
 Recursive types allow handling complex nested data structures, such as deeply nested JSON objects or lists. With `v0.34.0` of Dataclass Wizard, de/serializing these structures becomes seamless and more intuitive.
 
-##### Recursive `Union`
+### Recursive `Union`
 
 First, define the Type Alias `JSON`.
 
@@ -69,7 +69,7 @@ assert x == MyTestClass(
 > [!NOTE]
 > The `type` statement in Python 3.12+ simplifies type alias definitions by avoiding string annotations for recursive references.
 
-##### Recursive `Union` with Nested `dataclasses`
+### Recursive `Union` with Nested `dataclasses`
 
 ```python3
 from dataclasses import dataclass, field
