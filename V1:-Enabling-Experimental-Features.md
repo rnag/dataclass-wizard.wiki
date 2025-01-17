@@ -1,4 +1,7 @@
-To opt-in to experimental `v1` features, users can pass `v1 = True` in the `Meta` setting:
+> [!TIP]
+> Early access to **V1** is available, starting from [`v0.33.0`]! 🚀
+
+To opt-in to experimental `v1` features, simply enable `v1 = True` in the `Meta` settings:
 
 ```python3
 from dataclasses import dataclass
@@ -32,3 +35,5 @@ For convenience and discoverability, all new `Meta` settings related to `v1` opt
 ```py
 v1_unsafe_parse_dataclass_in_union = False
 ```
+
+[`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
