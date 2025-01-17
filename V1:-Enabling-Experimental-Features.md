@@ -27,11 +27,11 @@ assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 
 ### Without Inheritance
 
-For simple dataclasses that do not subclass `JSONPyWizard`, you can use the `LoadMeta`, `asdict`, and `fromdict` utilities:
+For simple dataclasses that do not subclass `JSONPyWizard`, you can use `LoadMeta` (and similar) utilities:
 
 ```python3
 from dataclasses import dataclass
-from dataclass_wizard import LoadMeta, asdict, fromdict
+from dataclass_wizard import DumpMeta, LoadMeta, asdict, fromdict
 from dataclass_wizard.v1 import Alias
 
 @dataclass
@@ -40,6 +40,7 @@ class A:
     version_info: float = Alias(load='v-info')
 
 LoadMeta(v1=True).bind_to(A)
+DumpMeta(key_transform='NONE').bind_to(A)
 
 a = fromdict(A, {'my_str': 'test', 'v-info': '1.0'})
 print(a)  #> A(my_str='test', version_info=1.0)
