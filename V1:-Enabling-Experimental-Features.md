@@ -1,9 +1,11 @@
-> [!TIP]
-> Early access to **V1** is available, starting from [`v0.33.0`]! 🚀
+> [!TIP]  
+> Early access to **V1** is available starting from [`v0.33.0`]! This enables performance optimizations and introduces experimental changes that will be part of the upcoming major `v1` release. 🚀
 
-To opt-in to experimental `v1` features, simply enable `v1 = True` in the `Meta` settings:
+To opt-in to experimental `v1` features, users can pass `v1 = True` in the `Meta` setting.
 
-```python3
+## Example: Opting In To `v1` Features
+
+```python
 from dataclasses import dataclass
 from dataclass_wizard import JSONPyWizard
 from dataclass_wizard.v1 import Alias
@@ -24,16 +26,42 @@ assert a.version_info == 1.0
 assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 ```
 
-Alternatively, without inheritance (e.g. for simple dataclasses that don't subclass `JSONWizard`):
+### Without Inheritance
 
-```py
+For simple dataclasses that do not subclass `JSONPyWizard`, you can use the `LoadMeta` and `fromdict` utilities:
+
+```python3
+from dataclass_wizard import Alias, LoadMeta, fromdict
+
+@dataclass
+class A:
+    my_str: str
+    version_info: float = Alias(load='v-info')
+
 LoadMeta(v1=True).bind_to(MyClass)
+
+a = fromdict(A, {'my_str': 'test', 'v-info': '1.0'})
+assert a.version_info == 1.0
+assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 ```
 
-For convenience and discoverability, all new `Meta` settings related to `v1` opt-in will be prefixed with `v1_`:
+## Discovering New Settings
 
-```py
+All new settings related to `v1` opt-in are prefixed with `v1_` for convenience and discoverability. For example:
+
+```python
 v1_unsafe_parse_dataclass_in_union = False
 ```
+
+> **Note**: The `v1_unsafe_parse_dataclass_in_union` setting is documented separately. Refer to the [Enhanced Union or `|` Type Parsing](https://github.com/rnag/dataclass-wizard/wiki/V1:-Enhanced-Union-or-%7C-Type-Parsing) page for details.
+
+---
+
+## Important Notes on Experimental Features
+
+- **Experimental Nature**: The `v1` features are experimental and may change in future releases. Exercise caution when using these features in production environments.
+- **Backward Compatibility**: Enabling `v1` ensures existing functionality remains unaffected while you try out the new features.
+
+For more details, refer to the [Dataclass Wizard Documentation](https://github.com/rnag/dataclass-wizard).
 
 [`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
