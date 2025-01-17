@@ -1,5 +1,76 @@
 The upcoming major release, **V1**, is a complete, ground-up rewrite of the Dataclass Wizard's core logic. This release addresses critical inefficiencies and simplifies the library’s usage while making the documentation easier to follow and understand. The overarching goal of V1 is to optimize how the library processes data, enhance performance and provide a more intuitive and "magical" experience for users.  
 
+## What's New in `v1.0` – Breaking Changes from `v0`
+
+### 1. **Default Key Transformation Update**
+   - **Breaking Change**: In `v1.0`, the default key transformation for JSON serialization now keeps keys *as-is*, rather than converting them to `camelCase`.
+   - **New Default**: `key_transform='NONE'`.
+
+   **How to Prepare**:
+   You can enforce this behavior using the `JSONPyWizard` helper:
+   ```python
+   from dataclasses import dataclass
+   from dataclass_wizard import JSONPyWizard
+
+   @dataclass
+   class MyModel(JSONPyWizard):
+       my_field: str
+
+   print(MyModel(my_field="value").to_dict())
+   # Output: {'my_field': 'value'}
+   ```
+
+### 2. **Default `__str__()` Behavior Change**
+   - **Breaking Change**: The `__str__()` method no longer prettifies JSON with `camelCase`. It now uses the `pprint` module for better readability.
+
+   **How to Prepare**:
+   Test this using `JSONPyWizard`:
+   ```python
+   from dataclasses import dataclass
+   from dataclass_wizard import JSONWizard, JSONPyWizard
+
+   @dataclass
+   class CurrentModel(JSONWizard):
+       my_field: str
+
+   @dataclass
+   class NewModel(JSONPyWizard):
+       my_field: str
+
+   print(CurrentModel(my_field="value"))
+   # Output:
+   # {
+   #   "myField": "value"
+   # }
+
+   print(NewModel(my_field="value"))
+   # Output: NewModel(my_field='value')
+   ```
+
+### 3. **Float to Int Conversion Change**
+   - **Breaking Change**: In `v1.0`, floats with fractional parts (e.g., `123.4`) will raise an error instead of being silently converted to integers. Floats without fractional parts (e.g., `3.0`) will still convert to integers.
+
+   **How to Prepare**:
+   Make sure your fields use `float` annotations where appropriate:
+   ```python
+   from dataclasses import dataclass
+   from dataclass_wizard import JSONPyWizard
+
+   @dataclass
+   class Test(JSONPyWizard):
+       class _(JSONPyWizard.Meta):
+           v1 = True
+
+       list_of_int: list[int]
+
+   input_dict = {'list_of_int': [1, '2.0', '3.', -4, '-5.00', '6', '-7']}
+   t = Test.from_dict(input_dict)
+   print(t)  # Output: Test(list_of_int=[1, 2, 3, -4, -5, 6, -7])
+
+   # ERROR!
+   _ = Test.from_dict({'list_of_int': [123.4]})
+   ```
+
 ## Current Issues in Dataclass Wizard  
 
 There are several inefficiencies and flaws in how the current version of Dataclass Wizard works, particularly in deserialization:  
