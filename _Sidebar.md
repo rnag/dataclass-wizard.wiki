@@ -10,3 +10,4 @@
   * [Field Guide to V1 Opt‐in](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt‐in)
     * [What's New In `V1`?](https://github.com/rnag/dataclass-wizard/wiki/V1:-What's-New%3F)
     * [Load (De-serialization)](https://github.com/rnag/dataclass-wizard/wiki/Field-Guide-to-V1-Opt‐in#load-de-serialization)
+    * [Progress Overview](https://github.com/rnag/dataclass-wizard/wiki/V1:-Progress-Overview)
