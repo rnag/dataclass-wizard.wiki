@@ -151,3 +151,5 @@ This behavior is expected because, with the current `v1` implementation, there i
 #### Next Steps
 
 A test case replicating the example above will be created and marked as a `TODO` item for future resolution. This serves as a reminder to address the limitation in a future release.
+
+[`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
