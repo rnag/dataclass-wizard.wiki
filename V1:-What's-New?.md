@@ -2,7 +2,7 @@ The upcoming major release, **V1**, is a complete, ground-up rewrite of the Data
 
 The overarching goal of V1 is to optimize how the library processes data, enhance performance and provide a more intuitive and "magical" experience for users.  
 
-## What's New in `v1.0` – Breaking Changes from `v0`
+## Breaking Changes in `v1.0`
 
 ### 1. **Default Key Transformation Update**
    - **Breaking Change**: In `v1.0`, the default key transformation for JSON serialization now keeps keys *as-is*, rather than converting them to `camelCase`.
