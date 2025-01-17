@@ -49,7 +49,7 @@ Based on personal tests and benchmarks, the `v1` configuration makes Dataclass W
 The minor release [`v0.33.0`] offers `v1` opt-in (optimizing **de-serialization only** at this point).
 
 > [!TIP]
-> Not all features are fully supported just yet -- see [Progress Overview](#progress-overview) for completed work so far.
+> Not all features are fully supported just yet -- see [Progress Overview](https://github.com/rnag/dataclass-wizard/wiki/V1:-Progress-Overview) for completed work so far.
 
 
 [`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
