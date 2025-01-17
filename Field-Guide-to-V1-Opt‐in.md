@@ -10,7 +10,7 @@
 * [Progress Overview](https://github.com/rnag/dataclass-wizard/wiki/V1:-Progress-Overview)
 
 
-# Load (De-serialization)
+# Step Into the Future: Enabling `v1` Experimental Features
 
 To opt-in to experimental `v1` features, users can pass `v1 = True` in the `Meta` setting:
 
@@ -46,5 +46,3 @@ For convenience and discoverability, all new `Meta` settings related to `v1` opt
 ```py
 v1_unsafe_parse_dataclass_in_union = False
 ```
-
-[`v0.33.0`]: https://pypi.org/project/dataclass-wizard/0.33.0/
