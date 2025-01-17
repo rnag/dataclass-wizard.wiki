@@ -19,6 +19,8 @@ class A(JSONPyWizard):
     version_info: float = Alias(load='v-info')
 
 a = A.from_dict({'my_str': 'test', 'v-info': '1.0'})
+print(a)  #> A(my_str='test', version_info=1.0)
+
 assert a.version_info == 1.0
 assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 ```
