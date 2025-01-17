@@ -381,7 +381,8 @@ assert x == MyTestClass(
 )
 ```
 
-> **Note**: The `type` statement in Python 3.12+ simplifies type alias definitions by avoiding string annotations for recursive references.
+> [!NOTE]
+> The `type` statement in Python 3.12+ simplifies type alias definitions by avoiding string annotations for recursive references.
 
 ##### Recursive `Union` with Nested `dataclasses`
 
@@ -417,7 +418,8 @@ assert x == A(
 )
 ```
 
-> **Note**: Nested `dataclasses` are particularly useful for representing hierarchical structures, such as trees or graphs, in a readable and maintainable way.
+> [!NOTE]
+> Nested `dataclasses` are particularly useful for representing hierarchical structures, such as trees or graphs, in a readable and maintainable way.
 
 # Progress Overview
 
