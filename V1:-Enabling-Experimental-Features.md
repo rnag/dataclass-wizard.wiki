@@ -1,5 +1,3 @@
-# Step Into the Future: Enabling `v1` Experimental Features
-
 To opt-in to experimental `v1` features, users can pass `v1 = True` in the `Meta` setting:
 
 ```python3
