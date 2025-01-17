@@ -1,4 +1,4 @@
-# Stable Release
+## Stable Release
 
 To install Dataclass Wizard, run this command in your terminal:
 
@@ -16,7 +16,7 @@ Dataclass Wizard is also available [on conda](https://anaconda.org/conda-forge/d
 conda install dataclass-wizard -c conda-forge
 ```
 
-# From Sources
+## From Sources
 
 The sources for Dataclass Wizard can be downloaded from the [GitHub repo](https://github.com/rnag/dataclass-wizard).
 
