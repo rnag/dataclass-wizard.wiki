@@ -1,6 +1,6 @@
 ## Enhanced `Union` or `|` Type Parsing
 
-Another benefit is augmented `Union` parsing, which now works as expected (related: #67, #163).
+Another benefit is augmented `Union` or `|` Type parsing, which now works as expected (related: #67, #163).
 
 Working (Planned) example:
 
