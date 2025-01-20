@@ -1,4 +1,6 @@
-Welcome to the dataclass-wizard wiki!
+Welcome to the `dataclass-wizard` wiki 😃!
+
+Feel free to use the navigation menu on the right 👉.
 
 ### Useful Links
 - [Installation](https://github.com/rnag/dataclass-wizard/wiki/Installation)
