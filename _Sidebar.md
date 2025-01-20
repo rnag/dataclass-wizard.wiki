@@ -6,5 +6,6 @@
   * Load (De-serialization)
     * [Enhanced `Union` or `|` Type Parsing](https://github.com/rnag/dataclass-wizard/wiki/V1:-Enhanced-Union-or-%7C-Type-Parsing)
     * [Key Case Transformation](https://github.com/rnag/dataclass-wizard/wiki/V1:-Key-Case-Transformation)
+    * [Patterned Date and Time](https://github.com/rnag/dataclass-wizard/wiki/V1:-Patterned-Date-and-Time)
     * [Recursive Types and Dataclasses with Cyclic References](https://github.com/rnag/dataclass-wizard/wiki/V1:-Recursive-Types-and-Dataclasses-with-Cyclic-References)
   * [Progress Overview](https://github.com/rnag/dataclass-wizard/wiki/V1:-Progress-Overview)
