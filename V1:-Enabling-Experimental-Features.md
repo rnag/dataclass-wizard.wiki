@@ -49,13 +49,13 @@ assert a.version_info == 1.0
 assert asdict(a) == {'my_str': 'test', 'version_info': 1.0}
 ```
 
-### Passing `key_case` When Sub-Classing
+### Pass `key_case` on Sub-class
 
 This is a lesser-known (but equally valid) approach to opting in to experimental `v1` features and worth documenting. 
 
-When sub-classing from `JSONWizard` (or a subclass thereof), pass in `key_case` which determines the letter casing for JSON keys in de-serialization.
+When sub-classing from `JSONWizard` (or a subclass thereof), pass in `key_case` which determines the letter case for JSON keys in de-serialization. Read more about [Key Case Transformation](https://github.com/rnag/dataclass-wizard/wiki/V1:-Key-Case-Transformation).
 
-For example, `key_case='AUTO'`:
+For example, set the `AUTO` key casing mode:
 
 ```python3
 from dataclasses import dataclass
