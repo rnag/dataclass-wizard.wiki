@@ -7,6 +7,7 @@ Here’s a summary of what has been completed and what’s still in progress:
   - [x] Custom key casing transformations during deserialization (based on keys in the input JSON object)
   - [x] Recursive type (and cyclic dataclass) support
   - [x] Patterned Date and Time
+  - [x] Alternate names and object paths in JSON (`Alias` and `AliasPath`)
   - [x] Add tests for coverage
   - [ ] Support `kw_only` init fields (`dataclasses` and Python 3.10+)
 - [ ] Optimized serialization (dump) process
