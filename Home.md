@@ -1,4 +1,4 @@
-Welcome to the `dataclass-wizard` wiki 😃!
+Welcome to the `dataclass-wizard` wiki 🧙 👋!
 
 Feel free to use the navigation menu on the right 👉.
 
