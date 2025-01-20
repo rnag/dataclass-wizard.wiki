@@ -1,6 +1,6 @@
 **Welcome to the `dataclass-wizard` Wiki** 🧙‍♂️👋
 
-Explore the navigation menu on the right to find helpful resources.
+Explore the navigation menu on the right to find helpful resources 👉.
 
 **Useful Links:**
 
