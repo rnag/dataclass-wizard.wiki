@@ -101,7 +101,7 @@ print(repr(Test.from_dict(d)))
 #### Shortcomings
 
 > [!NOTE]
-> *UPDATE:** This issue is resolved in [#175](https://github.com/rnag/dataclass-wizard/issues/175). This section is outdated and will be updated shortly to reflect that.
+> **UPDATE:** This issue is resolved in [#175](https://github.com/rnag/dataclass-wizard/issues/175). This section is outdated and will be updated shortly to reflect that.
 
 There is one known limitation with the `AUTO` key casing transform and aliases in general. In `v1`, the library iterates over the dataclass fields instead of the input JSON object `o`. This design can lead to issues when *multiple* JSON keys map to a single dataclass field, as illustrated in the following example:
 
