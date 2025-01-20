@@ -104,8 +104,7 @@ There is one known limitation with the `AUTO` key casing transform and aliases i
 
 ```python3
 from dataclasses import dataclass
-from dataclass_wizard import JSONWizard, fromdict
-from dataclass_wizard.bases_meta import LoadMeta
+from dataclass_wizard import LoadMeta, JSONWizard, fromdict
 
 @dataclass
 class Container:
