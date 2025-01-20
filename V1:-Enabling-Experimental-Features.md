@@ -49,6 +49,38 @@ assert a.version_info == 1.0
 assert asdict(a) == {'my_str': 'test', 'version_info': 1.0}
 ```
 
+### Passing `key_case` When Sub-Classing
+
+This is a lesser-known (but equally valid) approach to opting in to experimental `v1` features and worth documenting. 
+
+When sub-classing from `JSONWizard` (or a subclass thereof), pass in `key_case` which determines the letter casing for JSON keys in de-serialization.
+
+For example, `key_case='AUTO'`:
+
+```python3
+from dataclasses import dataclass
+
+from dataclass_wizard import JSONPyWizard
+from dataclass_wizard.class_helper import get_meta
+from dataclass_wizard.v1 import Alias
+
+
+@dataclass
+class A(JSONPyWizard, key_case='AUTO'):
+    my_str: str
+    version_info: float = Alias(load='v-info')
+
+
+# Confirm `v1` is automatically enabled
+assert get_meta(A).v1  # > True
+
+a = A.from_dict({'My-Str': 'test', 'v-info': '1.0'})
+print(a)  #> A(my_str='test', version_info=1.0)
+
+assert a.version_info == 1.0
+assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
+```
+
 ## Discovering New Settings
 
 All new settings related to `v1` opt-in are prefixed with `v1_` for convenience and discoverability. For example:
