@@ -30,21 +30,21 @@ import os
 from dataclass_wizard.v1 import EnvWizard, Env, Alias
 
 os.environ.update({
-    "APP_NAME": "Hogwarts",
-    "DEBUG": "true",
+    'APP_NAME': 'Hogwarts',
+    'DEBUG': 'true',
 })
 
 class Apprentice(EnvWizard):
-    app_name: str = Env("APP_NAME")
+    app_name: str = Env('APP_NAME')
     debug: bool
     knows_magic: bool = Alias(
-        env="KNOWS_WINGARDIUM_LEVIOSA",
+        env='KNOWS_WINGARDIUM_LEVIOSA',
         default=False,
     )
 
 a = Apprentice()
 
-assert a.app_name == "Hogwarts"
+assert a.app_name == 'Hogwarts'
 assert a.debug is True
 assert a.knows_magic is False
 ```
