@@ -58,15 +58,12 @@ When sub-classing from `JSONWizard` (or a subclass thereof), pass in `case` (alt
 For example, set the `AUTO` key casing mode:
 
 ```python3
-from dataclasses import dataclass
-
-from dataclass_wizard import JSONPyWizard
+from dataclass_wizard import DataclassWizard
 from dataclass_wizard.class_helper import get_meta
 from dataclass_wizard.v1 import Alias
 
 
-@dataclass
-class A(JSONPyWizard, case='AUTO'):
+class A(DataclassWizard, case='AUTO'):
     my_str: str
     version_info: float = Alias(load='v-info')
 
