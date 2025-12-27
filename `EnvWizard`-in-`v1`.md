@@ -1,166 +1,198 @@
-Introducing `EnvWizard` in `v1` (opt-in)! As of `v0.38`, `EnvWizard` v1 introduces a new, explicit environment-loading engine with predictable behavior and expanded feature support. v1 is **opt-in only**
-and does not affect existing users unless enabled.
+# EnvWizard v1 — Quickstart (Opt-In)
+
+EnvWizard v1 is a typed configuration loader for Python dataclasses with:
+
+* **explicit environment precedence**
+* **nested dataclass support**
+* **first-class dotenv and secrets integration**
+* **powerful field-level aliasing**
+
+As of **dataclass-wizard v0.38**, v1 is **opt-in only** and does not affect existing users unless explicitly enabled.
+
+## Installation
+
+```bash
+pip install "dataclass-wizard>=0.38,<1"
+```
+
+Optional extras:
+
+```bash
+pip install dataclass-wizard[dotenv]   # .env support
+pip install dataclass-wizard[tz]       # Windows timezone data
+```
 
 ## Quickstart
 
-```
-pip install dataclass-wizard>=0.38,<1
-```
+This example demonstrates the **core v1 features**:
+`Env`, `Alias(env=...)`, type coercion, and defaults.
 
-If you need `.env` support, install `python-dotenv` via the `dotenv` extra:
-
-```
-pip install dataclass-wizard[dotenv]
-```
-
-Begin by importing and using `v1.EnvWizard`:
-
-```python3
-from dataclass_wizard.v1 import EnvWizard
-
-class Apprentice(EnvWizard): ...
-```
-
-Nothing exciting happens yet -- but now, add a field to the newly-minted `@dataclass`:
-
-```python3
-from dataclass_wizard.v1 import EnvWizard
-
-class Apprentice(EnvWizard):
-    knows_wingardium_leviosa: bool
-```
-
-Instantiate an `Apprentice`:
-
-```python3
-a = Apprentice()
-```
-
-Since the one field `knows_wingardium_leviosa` is required, an error will be thrown without any corresponding key defined in the environment.
-
-**Expected Error**
-
-```
-dataclass_wizard.errors.MissingVars: 
-`Apprentice` has 1 required field missing in the environment:
-    - knows_wingardium_leviosa -> KNOWS_WINGARDIUM_LEVIOSA
-
-**Resolution options**
-
-1. Set a default value for the field:
-
-    class Apprentice:
-        knows_wingardium_leviosa: bool = False
-
-2. Provide the value during initialization:
-
-    instance = Apprentice(knows_wingardium_leviosa=False)
-```
-
-When defining values, there are 3 common approaches to use:
-
-1. Define it in the environment before calling the constructor:
-
-```
-os.environ['KNOWS_WINGARDIUM_LEVIOSA'] = '0'
-```
-
-OR
-
-```
-export KNOWS_WINGARDIUM_LEVIOSA=0
-```
-
-Then:
-
-```
+```python
 import os
-from dataclass_wizard.v1 import EnvWizard
+from dataclass_wizard.v1 import EnvWizard, Env, Alias
 
+os.environ.update({
+    "APP_NAME": "Hogwarts",
+    "DEBUG": "true",
+})
 
 class Apprentice(EnvWizard):
-    knows_wingardium_leviosa: bool
-
-
-# skip if exporting it in the environment before calling the script
-os.environ['KNOWS_WINGARDIUM_LEVIOSA'] = '0'
+    app_name: str = Env("APP_NAME")
+    debug: bool
+    knows_magic: bool = Alias(
+        env="KNOWS_WINGARDIUM_LEVIOSA",
+        default=False,
+    )
 
 a = Apprentice()
-print(a)
-assert a.knows_wingardium_leviosa is False
+
+assert a.app_name == "Hogwarts"
+assert a.debug is True
+assert a.knows_magic is False
 ```
 
-Expected output:
+### What just happened?
+
+* `Env("APP_NAME")` binds a field to a specific env var
+* `Alias(env=...)` accepts alternate env names
+* Values are **parsed from strings into typed fields**
+* Defaults prevent hard failures when env vars are missing
+
+No decorators. No boilerplate. Just dataclasses.
+
+## Where values come from (important)
+
+EnvWizard v1 resolves values using **explicit precedence**:
 
 ```
-Apprentice(knows_wingardium_leviosa=False)
+Secrets → Environment → Dotenv
 ```
 
-Alternatively, pass it in the `__env__` parameter to `__init__()`:
+This order is configurable, testable, and predictable.
 
-```python3
-a = Apprentice(__env__={'mapping': {'KNOWS_WINGARDIUM_LEVIOSA': False}})
+If a required value cannot be resolved, EnvWizard raises a
+**`MissingVars` error with actionable diagnostics**.
+
+Example:
+
+```python
+class Apprentice(EnvWizard):
+    knows_magic: bool
+
+Apprentice()
 ```
 
-if your IDE complains -- likely due to required value for `knows_wingardium_leviosa` not being passed in to `__init__()` -- then leverage `env_config` for an improved type hinting experience:
-
-```python3
-from dataclass_wizard.v1 import env_config
-a = Apprentice(__env__=env_config(mapping={'KNOWS_WINGARDIUM_LEVIOSA': False}))
-```
-
-The third (and last) approach, is to pass it as keyword arguments or `**kwargs` directly in to the `__init__()` method:
-
-```python3
-a = Apprentice(knows_wingardium_leviosa='false')
-```
-
-Great, now let's move on dotenv support and `.env` files.
-
-Run this command (Bash, not sure Windows equivalent):
+Error:
 
 ```
-echo 'knows_wingardium_leviosa=True' >> .env
+MissingVars:
+Apprentice has 1 required field missing:
+  - knows_magic → KNOWS_MAGIC
 ```
 
-Enable `env_file` in the `Meta` config:
+## Dotenv support
 
-```python3
+Create a `.env` file:
+
+```env
+KNOWS_MAGIC=true
+```
+
+Enable dotenv loading:
+
+```python
 class Apprentice(EnvWizard):
     class _(EnvWizard.Meta):
-        env_file = True  # or '.env' or ('.env', )
-    knows_wingardium_leviosa: bool
+        env_file = True
+
+    knows_magic: bool
 ```
 
-Alternativey, using `EnvMeta`:
+Or, using the helper:
 
-```python3
+```python
 from dataclass_wizard import EnvMeta
+
 EnvMeta(env_file=True).bind_to(Apprentice)
 ```
 
-Now instantiate `Apprentice` again:
+Later dotenv files override earlier ones.
 
-```python3
-a = Apprentice()
-print(a)
+## Secrets directories (Docker / Kubernetes)
+
+EnvWizard v1 supports **secret directories**, where:
+
+* filenames = keys
+* file contents = values
+
+```python
+class Secrets(EnvWizard):
+    class _(EnvWizard.Meta):
+        secrets_dir = "/run/secrets"
+
+    api_key: str
 ```
 
-Result:
+This integrates naturally with containerized deployments.
 
+## Advanced usage (optional)
+
+### Injecting env values programmatically
+
+You may pass values directly via `__env__`:
+
+```python
+a = Apprentice(__env__={
+    "mapping": {"KNOWS_WINGARDIUM_LEVIOSA": True}
+})
 ```
-Apprentice(knows_wingardium_leviosa=True)
+
+For better IDE type hints, use `env_config`:
+
+```python
+from dataclass_wizard.v1 import env_config
+
+a = Apprentice(
+    __env__=env_config(
+        mapping={"KNOWS_WINGARDIUM_LEVIOSA": True}
+    )
+)
 ```
 
-## New `v1` Features
+This is useful for tests and dynamic configuration.
 
-- Environment precedence is now configurable and explicit
-- Support for nested `EnvWizard` dataclasses
-- New aliasing model:
-  - `v1_field_to_env_load` (load-only)
-  - `v1_field_to_alias_dump` (dump-only)
-- Added `Env(...)` and `Alias(env=...)` helpers for field-level env configuration
-- Added `v1_pre_decoder` to decode JSON or delimited strings into `dict` / `list`
-- Cached secrets and dotenv paths for improved performance
-- Extended support for `kw_only=True` dataclasses or fields 
-- v1 supports `__post_init__()` in generated `EnvWizard.__init__`
+### Alias paths (teaser)
+
+EnvWizard v1 also supports **alias paths** for hierarchical mappings:
+
+```python
+from dataclass_wizard.v1 import AliasPath
+
+class Config(EnvWizard):
+    database_url: str = AliasPath("DATABASE", "URL")
+```
+
+See the reference docs for full details.
+
+## Beyond the Quickstart — v1 highlights
+
+EnvWizard v1 adds:
+
+* Explicit, configurable environment precedence
+* Nested `EnvWizard` dataclasses
+* Load-only vs dump-only aliasing:
+
+  * `v1_field_to_env_load`
+  * `v1_field_to_alias_dump`
+* Field helpers: `Env(...)`, `Alias(env=...)`, `AliasPath(...)`
+* `v1_pre_decoder` for JSON / delimited env values
+* Cached secrets & dotenv paths
+* Full support for `kw_only=True`
+* `__post_init__()` support in generated `__init__`
+
+## Next steps
+
+* 📘 **Reference docs** (RTD): [https://dcw.ritviknag.com/](https://dcw.ritviknag.com)
+* 🧭 **Migration guide**: v0 → v1
+* 🧪 **Test coverage**: v1 EnvWizard has 90%+ coverage
+* 💬 Feedback welcome via GitHub Issues & Discussions
