@@ -57,8 +57,65 @@ dataclass_wizard.errors.MissingVars:
     instance = Apprentice(knows_wingardium_leviosa=False)
 ```
 
+When defining values, there are 3 common approaches to use:
+
+1. Define it in the environment before calling the constructor:
+
+```
+os.environ['KNOWS_WINGARDIUM_LEVIOSA'] = '0'
+```
+
+OR
+
+```
+export KNOWS_WINGARDIUM_LEVIOSA=0
+```
+
+Then:
+
+```
+import os
+from dataclass_wizard.v1 import EnvWizard
 
 
+class Apprentice(EnvWizard):
+    knows_wingardium_leviosa: bool
+
+
+# skip if exporting it in the environment before calling the script
+os.environ['KNOWS_WINGARDIUM_LEVIOSA'] = '0'
+
+a = Apprentice()
+print(a)
+assert a.knows_wingardium_leviosa is False
+```
+
+Expected output:
+
+```
+Apprentice(knows_wingardium_leviosa=False)
+```
+
+Alternatively, pass it in the `__env__` parameter to `__init__()`:
+
+```python3
+a = Apprentice(__env__={'mapping': {'KNOWS_WINGARDIUM_LEVIOSA': False}})
+```
+
+if your IDE complains -- likely due to required value for `knows_wingardium_leviosa` not being passed in to `__init__()` -- then leverage `env_config` for an improved type hinting experience:
+
+```python3
+from dataclass_wizard.v1 import env_config
+a = Apprentice(__env__=env_config(mapping={'KNOWS_WINGARDIUM_LEVIOSA': False}))
+```
+
+The third (and last) approach, is to pass it as keyword arguments or `**kwargs` directly in to the `__init__()` method:
+
+```python3
+a = Apprentice(knows_wingardium_leviosa='false')
+```
+
+Great, now let's move on dotenv support and `.env` files.
 
 
 ## New `v1` Features
