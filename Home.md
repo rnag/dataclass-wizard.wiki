@@ -1,5 +1,9 @@
 **Welcome to the `dataclass-wizard` Wiki** 🧙‍♂️👋
 
+> [!TIP]
+> This wiki contains guides for advanced features, experimental v1 opt-in,
+> and environment-based configuration using `EnvWizard`.
+
 Explore the navigation menu on the right to find helpful resources 👉.
 
 **Useful Links:**
