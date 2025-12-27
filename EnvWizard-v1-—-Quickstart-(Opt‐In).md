@@ -5,7 +5,7 @@ EnvWizard v1 is a typed configuration loader for Python dataclasses with:
 * **first-class dotenv and secrets integration**
 * **powerful field-level aliasing**
 
-As of **dataclass-wizard v0.38**, v1 is **opt-in only** and does not affect existing users unless explicitly enabled.
+As of **`dataclass-wizard` v0.38**, v1 is **opt-in only** and does not affect existing users unless explicitly enabled.
 
 ## Installation
 
