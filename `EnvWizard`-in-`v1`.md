@@ -117,6 +117,40 @@ a = Apprentice(knows_wingardium_leviosa='false')
 
 Great, now let's move on dotenv support and `.env` files.
 
+Run this command (Bash, not sure Windows equivalent):
+
+```
+echo 'knows_wingardium_leviosa=True' >> .env
+```
+
+Enable `env_file` in the `Meta` config:
+
+```python3
+class Apprentice(EnvWizard):
+    class _(EnvWizard.Meta):
+        env_file = True  # or '.env' or ('.env', )
+    knows_wingardium_leviosa: bool
+```
+
+Alternativey, using `EnvMeta`:
+
+```python3
+from dataclass_wizard import EnvMeta
+EnvMeta(env_file=True).bind_to(Apprentice)
+```
+
+Now instantiate `Apprentice` again:
+
+```python3
+a = Apprentice()
+print(a)
+```
+
+Result:
+
+```
+Apprentice(knows_wingardium_leviosa=True)
+```
 
 ## New `v1` Features
 
