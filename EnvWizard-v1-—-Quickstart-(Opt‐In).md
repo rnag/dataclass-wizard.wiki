@@ -51,7 +51,7 @@ assert a.knows_magic is False
 
 ### What just happened?
 
-* `Env("APP_NAME")` binds a field to a specific env var
+* `Env('APP_NAME')` binds a field to a specific env var
 * `Alias(env=...)` accepts alternate env names
 * Values are **parsed from strings into typed fields**
 * Defaults prevent hard failures when env vars are missing
@@ -126,7 +126,7 @@ EnvWizard v1 supports **secret directories**, where:
 ```python
 class Secrets(EnvWizard):
     class _(EnvWizard.Meta):
-        secrets_dir = "/run/secrets"
+        secrets_dir = '/run/secrets'
 
     api_key: str
 ```
@@ -141,7 +141,7 @@ You may pass values directly via `__env__`:
 
 ```python
 a = Apprentice(__env__={
-    "mapping": {"KNOWS_WINGARDIUM_LEVIOSA": True}
+    'mapping': {'KNOWS_WINGARDIUM_LEVIOSA': True}
 })
 ```
 
@@ -152,7 +152,7 @@ from dataclass_wizard.v1 import env_config
 
 a = Apprentice(
     __env__=env_config(
-        mapping={"KNOWS_WINGARDIUM_LEVIOSA": True}
+        mapping={'KNOWS_WINGARDIUM_LEVIOSA': True}
     )
 )
 ```
@@ -167,7 +167,7 @@ EnvWizard v1 also supports **alias paths** for hierarchical mappings:
 from dataclass_wizard.v1 import AliasPath
 
 class Config(EnvWizard):
-    database_url: str = AliasPath("DATABASE", "URL")
+    database_url: str = AliasPath('DATABASE', 'URL')
 ```
 
 See the reference docs for full details.
