@@ -14,7 +14,7 @@ Notable improvements include:
 - Improved error diagnostics for missing or invalid environment values
 - Cached dotenv and secrets resolution for better performance
 
-See **EnvWizard v1 — Quickstart (Opt-In)** for a hands-on introduction.
+See [**EnvWizard v1 — Quickstart (Opt-In)**](https://github.com/rnag/dataclass-wizard/wiki/EnvWizard-v1-%E2%80%94-Quickstart-(Opt%E2%80%90In)) for a hands-on introduction.
 
 ## Breaking Changes in `v1.0`
 
