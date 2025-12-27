@@ -25,6 +25,18 @@ assert a.version_info == 1.0
 assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 ```
 
+> [!NOTE]
+> `DataclassWizard` is now the recommended approach for `v1` opt-in, as it (1) applies the `@dataclass` decorator to subclasses automatically and (2) enables `v1=True` in the `Meta` settings.
+>
+> ```python3
+> from dataclass_wizard import DataclassWizard
+> from dataclass_wizard.v1 import Alias
+> 
+> class A(DataclassWizard):
+>     my_str: str
+>     version_info: float = Alias(load='v-info')
+> ```
+
 ### Without Inheritance
 
 For simple dataclasses that do not subclass `DataclassWizard` or `JSONPyWizard`, you can use `LoadMeta` (and similar) utilities:
