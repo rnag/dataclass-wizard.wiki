@@ -1,6 +1,66 @@
 Introducing `EnvWizard` in `v1` (opt-in)! As of `v0.38`, `EnvWizard` v1 introduces a new, explicit environment-loading engine with predictable behavior and expanded feature support. v1 is **opt-in only**
 and does not affect existing users unless enabled.
 
+## Quickstart
+
+```
+pip install dataclass-wizard>=0.38,<1
+```
+
+If you need `.env` support, install `python-dotenv` via the `dotenv` extra:
+
+```
+pip install dataclass-wizard[dotenv]
+```
+
+Begin by importing and using `v1.EnvWizard`:
+
+```python3
+from dataclass_wizard.v1 import EnvWizard
+
+class Apprentice(EnvWizard): ...
+```
+
+Nothing exciting happens yet -- but now, add a field to the newly-minted `@dataclass`:
+
+```python3
+from dataclass_wizard.v1 import EnvWizard
+
+class Apprentice(EnvWizard):
+    knows_wingardium_leviosa: bool
+```
+
+Instantiate an `Apprentice`:
+
+```python3
+a = Apprentice()
+```
+
+Since the one field `knows_wingardium_leviosa` is required, an error will be thrown without any corresponding key defined in the environment.
+
+**Expected Error**
+
+```
+dataclass_wizard.errors.MissingVars: 
+`Apprentice` has 1 required field missing in the environment:
+    - knows_wingardium_leviosa -> KNOWS_WINGARDIUM_LEVIOSA
+
+**Resolution options**
+
+1. Set a default value for the field:
+
+    class Apprentice:
+        knows_wingardium_leviosa: bool = False
+
+2. Provide the value during initialization:
+
+    instance = Apprentice(knows_wingardium_leviosa=False)
+```
+
+
+
+
+
 ## New `v1` Features
 
 - Environment precedence is now configurable and explicit
