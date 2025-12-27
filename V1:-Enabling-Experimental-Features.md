@@ -27,7 +27,7 @@ assert a.to_dict() == {'my_str': 'test', 'version_info': 1.0}
 
 ### Without Inheritance
 
-For simple dataclasses that do not subclass `JSONPyWizard`, you can use `LoadMeta` (and similar) utilities:
+For simple dataclasses that do not subclass `DataclassWizard` or `JSONPyWizard`, you can use `LoadMeta` (and similar) utilities:
 
 ```python3
 from dataclasses import dataclass
@@ -49,11 +49,11 @@ assert a.version_info == 1.0
 assert asdict(a) == {'my_str': 'test', 'version_info': 1.0}
 ```
 
-### Pass `key_case` on Sub-class
+### Pass `case` on Sub-class
 
 This is a lesser-known (but equally valid) approach to opting in to experimental `v1` features and worth documenting. 
 
-When sub-classing from `JSONWizard` (or a subclass thereof), pass in `key_case` which determines the letter case for JSON keys in de-serialization. Read more about [Key Case Transformation](https://github.com/rnag/dataclass-wizard/wiki/V1:-Key-Case-Transformation).
+When sub-classing from `JSONWizard` (or a subclass thereof), pass in `case` (alternatively, `load_case` and `dump_case` for de/serialization respectively) which determines the letter case for JSON keys in de-serialization. Read more about [Key Case Transformation](https://github.com/rnag/dataclass-wizard/wiki/V1:-Key-Case-Transformation).
 
 For example, set the `AUTO` key casing mode:
 
@@ -66,7 +66,7 @@ from dataclass_wizard.v1 import Alias
 
 
 @dataclass
-class A(JSONPyWizard, key_case='AUTO'):
+class A(JSONPyWizard, case='AUTO'):
     my_str: str
     version_info: float = Alias(load='v-info')
 
