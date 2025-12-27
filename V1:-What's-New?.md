@@ -2,6 +2,20 @@ The upcoming major release, **V1**, is a complete, ground-up rewrite of the Data
 
 The overarching goal of V1 is to optimize how the library processes data, enhance performance and provide a more intuitive and "magical" experience for users.  
 
+## `EnvWizard` Improvements in V1
+
+`EnvWizard` benefits significantly from the v1 engine rewrite.
+
+Notable improvements include:
+
+- Explicit and configurable environment precedence
+- Native support for nested EnvWizard dataclasses
+- Field-level environment configuration via `Env(...)` and `Alias(env=...)`
+- Improved error diagnostics for missing or invalid environment values
+- Cached dotenv and secrets resolution for better performance
+
+See **EnvWizard v1 — Quickstart (Opt-In)** for a hands-on introduction.
+
 ## Breaking Changes in `v1.0`
 
 ### 1. **Default Key Transformation Update**
