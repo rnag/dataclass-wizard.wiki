@@ -10,7 +10,7 @@ As of **`dataclass-wizard` v0.38**, v1 is **opt-in only** and does not affect ex
 ## Installation
 
 ```bash
-pip install "dataclass-wizard>=0.38,<1"
+pip install 'dataclass-wizard>=0.38,<1'
 ```
 
 Optional extras:
