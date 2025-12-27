@@ -1,5 +1,3 @@
-# EnvWizard v1 — Quickstart (Opt-In)
-
 EnvWizard v1 is a typed configuration loader for Python dataclasses with:
 
 * **explicit environment precedence**
