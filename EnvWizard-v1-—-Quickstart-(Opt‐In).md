@@ -25,7 +25,7 @@ pip install dataclass-wizard[tz]       # Windows timezone data
 This example demonstrates the **core v1 features**:
 `Env`, `Alias(env=...)`, type coercion, and defaults.
 
-```python
+```python3
 import os
 from dataclass_wizard.v1 import EnvWizard, Env, Alias
 
@@ -35,7 +35,7 @@ os.environ.update({
 })
 
 class Apprentice(EnvWizard):
-    app_name: str = Env('APP_NAME')
+    school: str = Env('APP_NAME')
     debug: bool
     knows_magic: bool = Alias(
         env='KNOWS_WINGARDIUM_LEVIOSA',
@@ -44,7 +44,7 @@ class Apprentice(EnvWizard):
 
 a = Apprentice()
 
-assert a.app_name == 'Hogwarts'
+assert a.school == 'Hogwarts'
 assert a.debug is True
 assert a.knows_magic is False
 ```
