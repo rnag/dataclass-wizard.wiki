@@ -87,6 +87,22 @@ See [**EnvWizard v1 — Quickstart (Opt-In)**](https://github.com/rnag/dataclass
    _ = Test.from_dict({'list_of_int': [123.4]})
    ```
 
+### 4. **String coercion (`None` handling)**
+
+In v1, fields annotated as `str` no longer silently coerce `None` to the empty
+string by default.
+
+- `str`: `None → "None"`
+- `Optional[str]`: `None` preserved
+
+To restore the old behavior:
+
+```python3
+class _(Meta):
+    v1 = True
+    v1_coerce_none_to_empty_str = True
+```
+
 ## Current Issues in Dataclass Wizard  
 
 There are several inefficiencies and flaws in how the current version of Dataclass Wizard works, particularly in deserialization:  
